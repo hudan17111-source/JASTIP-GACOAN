@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jastip Mie Gacoan</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    padding:15px;
+    background:#f5f5f5;
+}
+
+.container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+h1{
+    text-align:center;
+    color:#ff6600;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    box-sizing:border-box;
+}
+
+label{
+    display:block;
+    margin:8px 0;
+}
+
+.total{
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+    color:#ff6600;
+    margin:15px 0;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#25D366;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🔥 JASTIP MIE GACOAN 🔥</h1>
+
+<input type="text" id="nama" placeholder="Nama Lengkap">
+
+<select id="asal" onchange="updateDesa()">
+<option value="">Pilih Kecamatan</option>
+<option value="timur">Cikarang Timur</option>
+<option value="utara">Cikarang Utara</option>
+<option value="selatan">Cikarang Selatan</option>
+<option value="barat">Cikarang Barat</option>
+</select>
+
+<select id="desa">
+<option value="">Pilih Desa/Kelurahan</option>
+</select>
+
+<p>
+📍 Untuk lokasi yang lebih tepat, silakan kirim Sherlock setelah checkout.
+</p>
+
+<h3>Pilih Menu</h3>
+
+<label><input type="checkbox" class="menu" data-nama="Mie Suit" value="15000"> Mie Suit - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Mie Hompimpa Lv 0-5" value="15000"> Mie Hompimpa Lv 0-5 - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Mie Hompimpa Lv 6-8" value="17000"> Mie Hompimpa Lv 6-8 - Rp17.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Mie Gacoan Lv 0-5" value="15000"> Mie Gacoan Lv 0-5 - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Mie Gacoan Lv 6-8" value="17000"> Mie Gacoan Lv 6-8 - Rp17.000</label>
+
+<h3>Pilih Menu Tambahan</h3>
+
+<label><input type="checkbox" class="menu" data-nama="Udang Keju" value="15000"> Udang Keju - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Udang Rambutan" value="15000"> Udang Rambutan - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Lumpia Udang" value="15000"> Lumpia Udang - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Siomay" value="15000"> Siomay - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Pangsit Goreng" value="15000"> Pangsit Goreng - Rp15.000</label>
+
+<h3>Pilih Menu Minuman</h3>
+
+<label><input type="checkbox" class="menu" data-nama="Gobak Sodor" value="15000"> Gobak Sodor - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Es Teklek" value="14000"> Es Teklek - Rp14.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Es Sluku Bathok" value="14000"> Es Sluku Bathok - Rp14.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Es Petak Umpet" value="15000"> Es Petak Umpet - Rp15.000</label>
+
+<label><input type="checkbox" class="menu" data-nama="Es Teh" value="8000"> Es Teh - Rp8.000</label>
+
+<h3>Pembayaran</h3>
+
+<label>
+<input type="radio" name="bayar" value="500" checked>
+COD (+Rp500)
+</label>
+
+<label>
+<input type="radio" name="bayar" value="0">
+QRIS (QRIS akan dikirim melalui WhatsApp)
+</label>
+
+<div class="total" id="total">
+Total: Rp500
+</div>
+
+<button onclick="pesanWA()">
+Pesan via WhatsApp
+</button>
+
+</div>
+
+<script>
+
+const dataDesa = {
+
+timur:[
+"Cibatu",
+"Jatibaru",
+"Karangsari",
+"Sertajaya",
+"Tanjungbaru",
+"Tanjungsari",
+"Hegarmukti"
+],
+
+utara:[
+"Karangraharja",
+"Karangasih",
+"Karangbaru",
+"Mekarmukti",
+"Simpangan",
+"Waluya"
+],
+
+selatan:[
+"Ciantra",
+"Pasirsari",
+"Serang",
+"Sukadami",
+"Sukaresmi"
+],
+
+barat:[
+"Danau Indah",
+"Gandamekar",
+"Gandasari",
+"Kalijaya",
+"Mekarwangi",
+"Telajung"
+]
+
+};
+
+function updateDesa(){
+
+let kecamatan = document.getElementById("asal").value;
+let desa = document.getElementById("desa");
+
+desa.innerHTML =
+'<option value="">Pilih Desa/Kelurahan</option>';
+
+if(dataDesa[kecamatan]){
+
+dataDesa[kecamatan].forEach(function(item){
+
+let option = document.createElement("option");
+
+option.value = item;
+option.text = item;
+
+desa.appendChild(option);
+
+});
+
+}
+
+}
+
+document.querySelectorAll(".menu").forEach(item=>{
+item.addEventListener("change",hitung);
+});
+
+document.querySelectorAll('input[name="bayar"]').forEach(item=>{
+item.addEventListener("change",hitung);
+});
+
+function hitung(){
+
+let total = 0;
+
+document.querySelectorAll(".menu:checked").forEach(item=>{
+total += parseInt(item.value);
+});
+
+let admin =
+parseInt(document.querySelector('input[name="bayar"]:checked').value);
+
+total += admin;
+
+document.getElementById("total").innerHTML =
+"Total: Rp"+total.toLocaleString("id-ID");
+
+}
+
+function pesanWA(){
+
+let nama = document.getElementById("nama").value;
+
+let asalSelect = document.getElementById("asal");
+let kecamatan =
+asalSelect.options[asalSelect.selectedIndex].text;
+
+let desa = document.getElementById("desa").value;
+
+let daftar = "";
+let subtotal = 0;
+
+document.querySelectorAll(".menu:checked").forEach(item=>{
+
+daftar += "• "+item.dataset.nama+"%0A";
+
+subtotal += parseInt(item.value);
+
+});
+
+if(daftar==""){
+alert("Pilih minimal 1 menu!");
+return;
+}
+
+let admin =
+parseInt(document.querySelector('input[name="bayar"]:checked').value);
+
+let metode = admin==500 ? "COD" : "QRIS";
+
+let total = subtotal + admin;
+
+let pesan =
+"Halo Kak, saya ingin order.%0A%0A"+
+"Nama: "+nama+"%0A"+
+"Kecamatan: "+kecamatan+"%0A"+
+"Desa/Kelurahan: "+desa+"%0A"+
+"Lokasi detail akan saya kirim melalui Sherlock.%0A%0A"+
+"Pesanan:%0A"+
+daftar+
+"%0APembayaran: "+metode+
+"%0ATotal: Rp"+total.toLocaleString("id-ID");
+
+if(metode=="QRIS"){
+pesan += "%0A%0AMohon kirim QRIS.";
+}
+
+window.open(
+"https://wa.me/6283890893759?text="+pesan,
+"_blank"
+);
+
+}
+
+hitung();
+
+</script>
+
+</body>
+</html>
